@@ -10,7 +10,8 @@ description: Avaliar vagas internacionais remotas para Hiago, desenvolvedor fron
 Adotar este perfil, salvo atualização explícita do usuário:
 - Residir e trabalhar no Brasil. Usar as referências do projeto para determinar as tecnologias e a experiência do perfil.
 - Priorizar frontend alinhado à experiência registrada, totalmente remoto do Brasil, com pagamento em USD.
-- Aceitar fullstack somente com foco claro em frontend; aceitar EUR como alternativa.
+- Aceitar vagas fullstack com foco em frontend ou com responsabilidades equilibradas entre frontend e backend.
+- Aceitar EUR como alternativa.
 - Exigir mínimo de US$4.000/mês ou US$48.000/ano.
 - Aceitar empresa brasileira somente se pagar em USD e atender clientes estrangeiros; exigir ambas as condições.
 
@@ -21,7 +22,7 @@ Eliminar quando houver confirmação de:
 - Graduação obrigatória em computação, programação ou área relacionada sem alternativa de experiência equivalente. Não eliminar por graduação desejável.
 - Remuneração abaixo do mínimo ou pagamento fora de USD/EUR.
 - Empresa brasileira sem as duas condições da exceção.
-- Cargo sem foco em frontend. Se o foco de uma vaga fullstack estiver indefinido, tratar como pendência.
+- Cargo fora de frontend ou fullstack, ou vaga fullstack com foco predominante em backend. Avaliar a distribuição das responsabilidades descritas na vaga. Se essa distribuição estiver indefinida, tratar como pendência.
 
 ## Procedimento
 

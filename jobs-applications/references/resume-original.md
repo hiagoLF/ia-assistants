@@ -2,6 +2,7 @@ Hiago Leão Ferreira
 Senior Frontend Software Engineer | React & React Native Specialist | TypeScript |
 Mobile & Web Applications
 hiagolof@gmail.com | +55 77 98865 5327 | linkedin.com/in/hiago-leao | Bahia, Brazil
+Portfolio: https://portifolio-hiago-leao.vercel.app/
 Summary
 I am a Software Engineer with over 5 years of experience, specializing in developing smooth, feature-rich interfaces
 for web and mobile applications using React and React Native. My expertise includes the entire React/JavaScript
