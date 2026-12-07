@@ -22,7 +22,6 @@ Eliminar quando houver confirmação de:
 - Graduação obrigatória em computação, programação ou área relacionada sem alternativa de experiência equivalente. Não eliminar por graduação desejável.
 - Remuneração abaixo do mínimo ou pagamento fora de USD/EUR.
 - Empresa brasileira sem as duas condições da exceção.
-- Cargo fora de frontend ou fullstack, ou vaga fullstack com foco predominante em backend. Avaliar a distribuição das responsabilidades descritas na vaga. Se essa distribuição estiver indefinida, tratar como pendência.
 
 ## Procedimento
 
