@@ -1,0 +1,30 @@
+- **What were your responsibilities as a tech lead?**
+  - I was the tech lead on a full-stack team and also worked as a developer.
+  - My responsibilities included reviewing PRs, defining development standards, and helping junior developers.
+  - **Reviewing PRs**
+    - I asked developers to break work down into smaller tasks.
+    - I checked the pipelines, tests, linting, and builds.
+    - I checked whether the code followed our development standards.
+  - **Defining development standards**
+    - I looked for repeated patterns in the code.
+    - I proposed abstractions for repeated code, such as hooks, utilities, services, and controllers.
+    - I always aimed to keep features modular.
+  - **Helping other developers**
+    - Other developers looked to me for guidance.
+    - I also worked on development tasks.
+    - I always finished the step I was working on before helping others.
+    - I focused on teaching developers how to find a solution.
+      - Understand the problem.
+      - Form hypotheses.
+      - Debug with a hypothesis in mind.
+      - Gain a better understanding of the tool.
+    - This helped them improve over time.
+  - **Helping implement a mock-first approach**
+    - Everyone got together to discuss and define the API contracts.
+    - The frontend team built against a mocked API.
+    - The backend team used Supertest with a simulated database.
+  - **Working on a fintech team**
+    - We worked on the architecture with Banking as a Service (BaaS), including API calls and webhooks.
+    - We updated dependencies.
+    - We worked with databases.
+    - We used AWS serverless services to send account statements.

@@ -1,0 +1,20 @@
+{
+  "name": "youtube-download",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node baixar.mjs",
+    "start:chrome": "node baixar.mjs --chrome-pessoal",
+    "playlist": "npm run playlist:lock --",
+    "continuar": "npm run playlist:lock -- --continuar",
+    "playlist:lock": "mkdir -p downloads && flock -n -o downloads/.playlist.lock node playlist.mjs",
+    "playlist:setup": "mkdir -p .tools && curl -fsSL https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp -o .tools/yt-dlp.tmp && printf '%s  %s\\n' e8665ed64d6b9172773e812f891fb707a0cb1ee8d9ef4fc1acb00cabee4c5256 .tools/yt-dlp.tmp | sha256sum -c - && chmod +x .tools/yt-dlp.tmp && mv .tools/yt-dlp.tmp .tools/yt-dlp"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright": "^1.51.1"
+  }
+}
