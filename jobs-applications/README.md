@@ -16,7 +16,7 @@ Nenhuma candidatura é enviada automaticamente. Não são criados arquivos separ
 As skills ficam em [.agents/skills/](.agents/skills/), com seus scripts e assets; as referências compartilhadas ficam em [references/](references/). As três skills importadas substituem as instalações globais anteriores.
 
 - [is-this-job-for-me](.agents/skills/is-this-job-for-me/SKILL.md): avalia compatibilidade, critérios eliminatórios, pendências, tecnologias e exigências da candidatura.
-- [fit-resume-for-job](.agents/skills/fit-resume-for-job/SKILL.md): prepara conteúdo fiel ao perfil, com termos ATS sustentados por experiência real, perguntas agrupadas, PDFs e respostas de formulário.
+- [fit-resume-for-job](.agents/skills/fit-resume-for-job/SKILL.md): prepara resume e cover letter com todas as tecnologias e competências técnicas pedidas pela vaga, perguntas agrupadas, PDFs e respostas de formulário.
 - [build-resume-cover-letter-from-template](.agents/skills/build-resume-cover-letter-from-template/SKILL.md): transforma conteúdo preparado em PDFs selecionáveis usando os templates HTML, WeasyPrint e validação visual e textual.
 - [grill-me](.agents/skills/grill-me/SKILL.md): esclarece o contexto da candidatura com perguntas agrupadas em português.
 - [update-resume-experience](.agents/skills/update-resume-experience/SKILL.md): acrescenta ou modifica experiências em `references/resume-original.md`, com fatos do usuário e no formato existente.
@@ -30,7 +30,7 @@ Os critérios de avaliação foram mantidos: foco em React/React Native, remoto 
 
 A conversa, as perguntas e a documentação são em português. Os materiais da candidatura e da entrevista são em inglês, salvo instrução diferente ou exigência da vaga. Todas as perguntas necessárias de uma rodada são enviadas juntas.
 
-As fontes do perfil estão em `references/` na raiz do projeto. A skill `update-resume-experience` mantém as experiências diretamente em `resume-original.md`, mediante solicitação ou autorização de persistência. Preserve o conteúdo fora do escopo solicitado. Uso em materiais e persistência precisam de autorizações separadas; um pedido explícito para atualizar o arquivo já autoriza essa persistência. Correções explícitas mais recentes prevalecem.
+As fontes do perfil estão em `references/` na raiz do projeto. A skill `update-resume-experience` mantém as experiências diretamente em `resume-original.md`, mediante solicitação ou autorização de persistência. Preserve o conteúdo fora do escopo solicitado. As tecnologias e competências técnicas pedidas pela vaga têm autorização permanente de inclusão no resume ou na cover letter, inclusive quando ausentes das referências. Um pedido explícito para atualizar o arquivo autoriza a persistência. Correções explícitas mais recentes prevalecem.
 
 ## Organização dos arquivos
 

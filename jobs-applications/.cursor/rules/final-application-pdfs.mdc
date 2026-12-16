@@ -6,7 +6,7 @@ alwaysApply: true
 # PDFs finais de candidatura
 
 - Salve os PDFs finais em `generated/<empresa-slug>/<vaga-slug>/resume.pdf` e `cover-letter.pdf`, sem sufixos de versão.
-- Valide todas as páginas visualmente e por extração de texto antes de publicar os nomes finais.
+- Valide todas as páginas visualmente e por extração de texto antes de publicar os nomes finais. Confira se os PDFs da entrega incluem todas as tecnologias e competências técnicas pedidas pela vaga, inclusive as ausentes das referências. Se houver apenas um PDF, confira a cobertura completa nele.
 - Se o helper exigir caminhos inéditos, use os nomes versionados apenas provisoriamente. Após aprovar o resultado, renomeie o par final e remova os PDFs intermediários criados para a candidatura atual.
 - Em atualizações, mantenha o PDF final anterior até validar seu substituto. Depois substitua somente o documento gerado; não remova uma cover letter existente ao gerar apenas resume.
 - Esta regra prevalece sobre instruções das skills que exigem preservar versões dos PDFs. Não crie subpastas por execução.

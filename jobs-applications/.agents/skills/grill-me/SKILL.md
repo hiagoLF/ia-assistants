@@ -11,8 +11,8 @@ Entreviste o usuário até haver entendimento compartilhado da candidatura. Expl
 
 Faça **todas as perguntas da rodada juntas**, em português, numeradas, organizando as relacionadas. Dê sua recomendação quando houver uma decisão real. Aguarde as respostas; depois faça outro grupo apenas se necessário para esclarecer lacunas materiais. Não presuma respostas por decurso de tempo.
 
-Não faça perguntas para verificar domínio de tecnologias ou experiência técnica. Na adaptação de candidatura, siga a regra de summary da skill `../fit-resume-for-job/SKILL.md` e informe quais competências novas serão incluídas. Restrinja as perguntas a informações fora das experiências.
+Na adaptação de candidatura, siga a cobertura técnica obrigatória da skill `../fit-resume-for-job/SKILL.md`. A autorização permanente para incluir tecnologias e competências da vaga dispensa perguntas de confirmação ou de permissão de uso. Restrinja as perguntas a informações fora das experiências.
 
-Inclua na rodada: permissões separadas de uso atual e persistência de fatos novos, perguntas e limites do formulário, e necessidade de cover letter quando solicitada ou exigida pela vaga (resume é o padrão). As decisões padrão de idioma, páginas, versões e renderização já estão registradas na skill `../fit-resume-for-job/SKILL.md`; não peça confirmação delas a cada execução.
+Na candidatura, esclareça quando necessário as perguntas e limites do formulário e a necessidade de cover letter. Gere resume por padrão e inclua a carta quando solicitada ou exigida. Se houver intenção de salvar fatos novos nas referências, obtenha autorização específica de persistência. Na preparação explícita para entrevista, siga as permissões de uso e persistência da skill de entrevista. As decisões padrão de idioma, páginas, versões e renderização já estão registradas na skill `../fit-resume-for-job/SKILL.md`; não peça confirmação delas a cada execução.
 
 Se o usuário não quiser responder, prossiga com o escopo que ele autorizar.
