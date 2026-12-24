@@ -7,10 +7,9 @@ import { argv, env, stdin, stdout } from 'node:process';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { baixarNaAba, comAbaConversor, lerId, pastaDownloads } from './baixar.mjs';
+import { baixarNaAba, comAbaConversor, formatoAudio, lerId, pastaDownloads } from './baixar.mjs';
 
 const executar = promisify(execFile);
-const audio = { aba: 'Audio', qualidade: '128kbps' };
 const nomeFila = 'pendentes.txt';
 const nomeTitulos = '.titulos.json';
 const ytDlpLocal = fileURLToPath(new URL('./.tools/yt-dlp', import.meta.url));
@@ -261,7 +260,8 @@ async function baixarFilas(page, substituirAba, filas, terminal) {
       console.log(`Baixando ${titulo} (${link})`);
       console.log('Caso a página tenha apontado erro, pressione Enter para pular este vídeo.');
       try {
-        await baixarNaAba(page, { id, ...audio }, destino, controle.signal);
+        // A faixa só é publicada após a conversão para MP3.
+        await baixarNaAba(page, { id, ...formatoAudio }, destino, controle.signal);
       } catch (erro) {
         if (controle.signal.aborted) {
           console.log(`Vídeo pulado: ${titulo}`);

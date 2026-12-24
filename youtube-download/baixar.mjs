@@ -1,14 +1,18 @@
+import { execFile } from 'node:child_process';
 import { copyFile, link, mkdir, mkdtemp, rm, stat } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { argv, stdin, stdout } from 'node:process';
 import { setTimeout as aguardar } from 'node:timers/promises';
+import { promisify } from 'node:util';
 
+const executar = promisify(execFile);
 export const pastaDownloads = fileURLToPath(new URL('./downloads/', import.meta.url));
+export const formatoAudio = { aba: 'Audio', qualidade: '128kbps', extensao: 'mp3' };
 const perfilChrome = fileURLToPath(new URL('./.chrome-profile/', import.meta.url));
 const formatos = {
-  '1': { aba: 'Audio', qualidade: '128kbps', extensao: 'mp3' },
+  '1': formatoAudio,
   '2': { aba: 'Video', qualidade: '720p', extensao: 'mp4' },
 };
 
@@ -176,7 +180,26 @@ export async function comAbaConversor(usarChromePessoal, executar) {
   }
 }
 
-export async function baixarNaAba(page, { id, aba, qualidade }, destino, sinal) {
+export async function converterAudioParaMp3(origem, destino, sinal) {
+  try {
+    await executar('gst-launch-1.0', [
+      '-q', 'uridecodebin', 'uri=' + pathToFileURL(origem).href, '!',
+      'audioconvert', '!', 'audioresample', '!',
+      'audio/x-raw,rate=44100,channels=2', '!',
+      'lamemp3enc', 'target=bitrate', 'bitrate=320', 'cbr=true', '!',
+      'audio/mpeg,rate=44100', '!', 'filesink', 'location=' + destino,
+    ], { signal: sinal });
+  } catch (erro) {
+    sinal?.throwIfAborted();
+    if (erro.code === 'ENOENT') {
+      throw new Error('Instale o GStreamer com gst-launch-1.0, o decodificador AAC e o encoder lamemp3enc.');
+    }
+    throw new Error('Não foi possível converter para MP3. ' + (erro.stderr?.trim() || erro.message));
+  }
+  if ((await stat(destino)).size === 0) throw new Error('A conversão retornou um MP3 vazio.');
+}
+
+export async function baixarNaAba(page, { id, aba, qualidade, extensao }, destino, sinal) {
   const inicio = 'https://y2meta.is/en117/';
   const video = new URL('https://www.youtube.com/watch');
   video.searchParams.set('v', id);
@@ -227,13 +250,18 @@ export async function baixarNaAba(page, { id, aba, qualidade }, destino, sinal) 
     if (sinal?.aborted) cancelar();
     const temporario = await download.path();
     sinal?.throwIfAborted();
+    if ((await stat(temporario)).size === 0) throw new Error('O conversor retornou um arquivo vazio.');
     await mkdir(dirname(destino), { recursive: true });
     // Publica o arquivo completo de uma vez para que a retomada não confunda uma cópia parcial com sucesso.
     const pastaTemporaria = await mkdtemp(join(dirname(destino), '.download-'));
     try {
       const completo = join(pastaTemporaria, 'arquivo');
-      await copyFile(temporario, completo);
-      if ((await stat(completo)).size === 0) throw new Error('O conversor retornou um arquivo vazio.');
+      if (extensao === 'mp3') {
+        console.log('Convertendo para MP3 estéreo, 44,1 kHz e 320 kbps…');
+        await converterAudioParaMp3(temporario, completo, sinal);
+      } else {
+        await copyFile(temporario, completo);
+      }
       sinal?.throwIfAborted();
       await link(completo, destino);
     } finally {

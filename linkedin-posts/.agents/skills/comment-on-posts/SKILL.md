@@ -22,10 +22,10 @@ description: Escreva e publique comentários construtivos em posts de outras pes
    - Discordar respeitosamente e sugerir uma correção ou alternativa.
 
 3. Faça uma contribuição concreta, como uma explicação, um exemplo ou uma sugestão aplicável. Evite elogios genéricos e preserve a voz do usuário sem inventar experiências pessoais. Use o idioma solicitado pelo usuário ou, na falta de indicação, o idioma do post.
-4. Inclua a menção ao autor. No editor do LinkedIn, digite `@` seguido do nome e selecione o perfil ou a página correta nas sugestões. Conte no máximo **70 palavras** no comentário completo, incluindo o nome exibido na menção. Confira a contagem e a menção antes de publicar.
+4. No editor do LinkedIn, digite `@` seguido do nome do autor e selecione o perfil ou a página correta nas sugestões. Se o perfil ou a página correta não aparecer, apague o texto usado na busca de menção e prossiga com a publicação sem marcar o autor. Confira se o comentário tem no máximo **70 palavras**, incluindo o nome quando houver menção.
 
 ## Publicar, reagir e verificar
 
 1. O usuário já autorizou publicar o comentário e reagir a cada post cujo link enviar neste chat para este fluxo. Prossiga diretamente. Se o usuário pedir apenas sugestões, entregue o texto no chat e indique a reação pretendida.
-2. Confirme que o comentário apareceu no post. Em seguida, abra o seletor de reações do próprio post e escolha a reação disponível que melhor combine com o tom do comentário. Verifique se a reação ficou selecionada.
+2. Com ou sem menção, confirme que o comentário publicado apareceu no post. Em seguida, abra o seletor de reações do próprio post e escolha a reação disponível que melhor combine com o tom do comentário. Verifique se a reação ficou selecionada.
 3. Se o resultado de uma ação estiver incerto, confira o estado do post antes de repetir para evitar um comentário duplicado ou remover uma reação já aplicada. Informe ao agente principal o comentário, a reação e qualquer etapa pendente. Ao final, apresente ao usuário o resultado por link.
