@@ -16,7 +16,7 @@ Siga o `AGENTS.md` e as referências locais. O agente principal coordena três e
 ## 2. Preparar os materiais
 
 - Use um subagente `gpt-6.2-sol` com `reasoning_effort: medium` para preparar os PDFs e as respostas em inglês. Aplique a [adaptação do currículo](../fit-resume-for-job/SKILL.md) e a [renderização dos PDFs](../build-resume-cover-letter-from-template/SKILL.md), seguindo as regras de arquivos do projeto.
-- Reaproveite o [currículo-base do projeto](../../../references/resume-original.md). Quando houver um currículo validado para um foco semelhante, aproveite a seleção e a estrutura de realizações. Confira fatos, métricas e contatos no currículo-base e nas correções mais recentes do usuário. Adapte os trechos relevantes e valide o PDF final visualmente e por extração de texto, incluindo a cobertura técnica. Gere cover letter quando a vaga exigir ou o usuário pedir.
+- Reaproveite o [currículo-base do projeto](../../../references/resume-original.md). Quando houver um currículo validado para um foco semelhante, aproveite a seleção e a estrutura de realizações já disponíveis nas fontes. Confira fatos, métricas e contatos no currículo-base e nas correções mais recentes do usuário. Adapte os trechos relevantes e use a contagem automática de páginas do renderer como única verificação do PDF. O agente não abre o PDF nem extrai seu texto. Gere cover letter quando a vaga exigir ou o usuário pedir.
 - Repasse os caminhos absolutos dos PDFs finais, as respostas verificadas com os limites aplicáveis e eventuais lacunas. Em cada repasse, inclua apenas o que a próxima etapa precisa para avançar.
 
 ## 3. Preencher, enviar e verificar

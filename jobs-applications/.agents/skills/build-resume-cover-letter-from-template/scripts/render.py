@@ -11,6 +11,8 @@ from string import Template
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+RESUME_MAX_PAGES = 2
+RESUME_MAX_CHARACTERS = 5000
 
 def rich(value):
     if isinstance(value, str):
@@ -75,6 +77,11 @@ def page_count(path):
     if not match: raise RuntimeError('pdfinfo did not report Pages')
     return int(match.group(1))
 
+def resume_character_count(document):
+    separated = re.sub(r'</(?:h[12]|p|span|div)>', ' ', document)
+    visible_text = html.unescape(re.sub(r'<[^>]*>', '', separated))
+    return len(' '.join(visible_text.split()))
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--kind', choices=['resume','cover-letter'], required=True)
@@ -86,13 +93,20 @@ def main():
     args.output = args.output.resolve()
     if not args.output.is_relative_to(output_root.resolve()):
         parser.error('Output must be inside the project generated directory')
-    maximum = args.max_pages if args.max_pages is not None else (4 if args.kind == 'resume' else 1)
+    is_resume = args.kind == 'resume'
+    maximum = args.max_pages if args.max_pages is not None else (RESUME_MAX_PAGES if is_resume else 1)
     if maximum < 1: parser.error('--max-pages must be positive')
+    if is_resume and maximum > RESUME_MAX_PAGES:
+        parser.error(f'Resume --max-pages must be at most {RESUME_MAX_PAGES}')
     for command in ['weasyprint', 'pdfinfo']:
         if not shutil.which(command): parser.error(f'Missing {command}; read references/commands.md')
     if args.output.exists(): parser.error('Output exists; choose a new version filename')
     data = json.loads(args.data.read_text(encoding='utf-8'))
     document = content(data, args.kind)
+    if is_resume:
+        characters = resume_character_count(document)
+        if characters > RESUME_MAX_CHARACTERS:
+            raise SystemExit(f'CHARACTER_LIMIT: {characters} characters; maximum {RESUME_MAX_CHARACTERS}.')
     css = (ROOT/'assets/style.css').read_text(encoding='utf-8')
     # Absolute local font URIs allow temporary HTML to live outside the skill directory.
     css = css.replace("url('fonts/", "url('" + (ROOT/'assets/fonts').as_uri() + '/')
@@ -104,8 +118,9 @@ def main():
         cache = folder/'cache'
         cache.mkdir()
         env = {**__import__('os').environ, 'XDG_CACHE_HOME':str(cache)}
-        # Body 10.5pt -> floor 9.5pt; 11pt -> 9.95pt. Keep name and contacts readable.
-        for scale in [1, 0.975, 0.95, 0.925, 9.5/10.5]:
+        # Keep the resume font fixed. The cover letter retains its existing font fitting.
+        scales = [1] if is_resume else [1, 0.975, 0.95, 0.925, 9.5/10.5]
+        for scale in scales:
             sized_css = re.sub(r'calc\(([\d.]+)pt \* var\(--scale\)\)',
                                lambda match: f'{float(match[1])*scale:.5f}pt', css)
             draft.write_text(template.substitute(title=html.escape(args.kind+' - '+data['name']),
@@ -122,7 +137,7 @@ def main():
                 print(json.dumps({'output':str(args.output.resolve()), 'pages':pages,
                                   'font_scale':round(scale,5), 'max_pages':maximum}))
                 return
-        raise SystemExit(f'OVERFLOW: {pages} pages at minimum font size. Shorten the data text, then rerun with a new unused filename. No final PDF was saved.')
+        raise SystemExit(f'OVERFLOW: {pages} pages; maximum {maximum}. No PDF was saved.')
 
 if __name__ == '__main__':
     main()

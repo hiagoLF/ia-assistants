@@ -16,8 +16,8 @@ Nenhuma candidatura é enviada automaticamente. Não são criados arquivos separ
 As skills ficam em [.agents/skills/](.agents/skills/), com seus scripts e assets; as referências compartilhadas ficam em [references/](references/). As três skills importadas substituem as instalações globais anteriores.
 
 - [is-this-job-for-me](.agents/skills/is-this-job-for-me/SKILL.md): avalia compatibilidade, critérios eliminatórios, pendências, tecnologias e exigências da candidatura.
-- [fit-resume-for-job](.agents/skills/fit-resume-for-job/SKILL.md): prepara resume e cover letter com todas as tecnologias e competências técnicas pedidas pela vaga, perguntas agrupadas, PDFs e respostas de formulário.
-- [build-resume-cover-letter-from-template](.agents/skills/build-resume-cover-letter-from-template/SKILL.md): transforma conteúdo preparado em PDFs selecionáveis usando os templates HTML, WeasyPrint e validação visual e textual.
+- [fit-resume-for-job](.agents/skills/fit-resume-for-job/SKILL.md): prepara resume e cover letter com as tecnologias e competências técnicas obrigatórias da vaga, perguntas agrupadas, PDFs e respostas de formulário.
+- [build-resume-cover-letter-from-template](.agents/skills/build-resume-cover-letter-from-template/SKILL.md): transforma conteúdo preparado em PDFs selecionáveis usando os templates HTML, WeasyPrint e contagem automática de páginas.
 - [grill-me](.agents/skills/grill-me/SKILL.md): esclarece o contexto da candidatura com perguntas agrupadas em português.
 - [update-resume-experience](.agents/skills/update-resume-experience/SKILL.md): acrescenta ou modifica experiências em `references/resume-original.md`, com fatos do usuário e no formato existente.
 - [prepare-for-job-interview](.agents/skills/prepare-for-job-interview/SKILL.md): prepara perguntas e sugestões de respostas em inglês para entrevista marcada, somente mediante solicitação explícita.
@@ -30,7 +30,7 @@ Os critérios de avaliação foram mantidos: foco em React/React Native, remoto 
 
 A conversa, as perguntas e a documentação são em português. Os materiais da candidatura e da entrevista são em inglês, salvo instrução diferente ou exigência da vaga. Todas as perguntas necessárias de uma rodada são enviadas juntas.
 
-As fontes do perfil estão em `references/` na raiz do projeto. A skill `update-resume-experience` mantém as experiências diretamente em `resume-original.md`, mediante solicitação ou autorização de persistência. Preserve o conteúdo fora do escopo solicitado. As tecnologias e competências técnicas pedidas pela vaga têm autorização permanente de inclusão no resume ou na cover letter, inclusive quando ausentes das referências. Um pedido explícito para atualizar o arquivo autoriza a persistência. Correções explícitas mais recentes prevalecem.
+As fontes do perfil estão em `references/` na raiz do projeto. A skill `update-resume-experience` mantém as experiências diretamente em `resume-original.md`, mediante solicitação ou autorização de persistência. Preserve o conteúdo fora do escopo solicitado. As tecnologias e competências técnicas obrigatórias da vaga entram mesmo quando ausentes das referências. Diferenciais entram quando estão documentados nas referências e são relevantes. Um pedido explícito para atualizar o arquivo autoriza a persistência. Correções explícitas mais recentes prevalecem.
 
 ## Organização dos arquivos
 
@@ -49,20 +49,20 @@ jobs-applications/
 │   ├── resume-original.md
 │   └── cover-letter-original.md
 └── generated/<empresa-slug>/<vaga-slug>/
-    ├── resume-IDENTIFICADOR.pdf
-    ├── cover-letter-IDENTIFICADOR.pdf
+    ├── resume.pdf
+    ├── cover-letter.pdf
     └── interview-IDENTIFICADOR.md
 ```
 
 Os arquivos listados em `generated/` dependem do que foi solicitado. O Markdown de entrevista só é criado no fluxo explícito de preparação. Os quatro arquivos históricos da Tec2Cloud foram preservados com seus nomes originais.
 
-Cada execução usa um identificador com data, hora, fuso `America/Bahia` e sufixo aleatório. Não há subpastas por execução nem sobrescrita de versões. Os limites padrão são duas páginas para resume e uma para cover letter; primeiro se ajusta a fonte até o mínimo legível, depois se encurta o texto quando necessário.
+O renderer usa nomes provisórios inéditos. Após a contagem de páginas, publique o PDF aprovado com o nome final. O resume tem até duas páginas e 5.000 caracteres de texto exibido. Se exceder esses limites, faça um único ajuste no Summary ou retire a experiência menos relevante e execute o helper mais uma vez. A cover letter tem limite padrão de uma página.
 
-Todos os arquivos permanentes, incluindo referências pessoais, assets e materiais de `generated/`, devem fazer parte do repositório. Não há exclusões em `.gitignore`. JSON, HTML intermediário, imagens de revisão e caches são temporários e ficam fora do projeto.
+Todos os arquivos permanentes, incluindo referências pessoais, assets e materiais de `generated/`, devem fazer parte do repositório. Não há exclusões em `.gitignore`. JSON, HTML intermediário e caches são temporários e ficam fora do projeto.
 
 ## Geração dos PDFs
 
-O renderer usa Python 3, WeasyPrint e Poppler (`pdfinfo`, `pdftoppm` e, opcionalmente, `pdftotext`). Consulte as [instruções de dependências](.agents/skills/build-resume-cover-letter-from-template/references/commands.md) e o [schema de entrada](.agents/skills/build-resume-cover-letter-from-template/references/input-schema.md).
+O renderer usa Python 3, WeasyPrint e Poppler (`pdfinfo`). Consulte as [instruções de dependências](.agents/skills/build-resume-cover-letter-from-template/references/commands.md) e o [schema de entrada](.agents/skills/build-resume-cover-letter-from-template/references/input-schema.md).
 
 Para obter caminhos inéditos, execute a partir da raiz:
 

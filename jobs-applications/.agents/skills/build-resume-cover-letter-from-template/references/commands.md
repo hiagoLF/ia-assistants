@@ -38,4 +38,4 @@ LC_ALL=C pdfinfo "$OUTPUT_PDF" | awk '/^Pages:/ {print $2}'
 
 O cache gravável evita os avisos de Fontconfig observados no sandbox. O helper usa esses comandos por listas de argumentos, sem interpolação de shell, e verifica os códigos de saída. O PDF é produzido primeiro num local temporário e publicado apenas quando atende ao limite de páginas. A CLI do WeasyPrint, usada diretamente, pode sobrescrever arquivos; para candidaturas, use o helper, que publica com criação exclusiva.
 
-O usuário não precisa ter `pdftotext` se houver `pdfplumber` ou `pypdf` disponível no runtime. `pdftoppm` e `pdfinfo` fazem parte do Poppler.
+O fluxo de candidatura usa a contagem de páginas devolvida pelo helper e dispensa outras ferramentas do Poppler.
