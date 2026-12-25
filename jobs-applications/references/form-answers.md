@@ -87,3 +87,17 @@ Which AI tools do you use in your daily work and what do you use them for? (Plea
 - Figma MCP: I use it to pull design context into my coding workflow when implementing interfaces.
 
 Every day, I look for new tasks I can automate with skills and workflows.
+
+## Pretensão salarial
+
+**Pergunta original**
+
+Ideal compensation
+
+**Instrução**
+
+Informe sempre US$ 4.000 por mês ou o equivalente na moeda e no período solicitados. Para uma pretensão anual em USD, informe US$ 48.000. Se o campo aceitar apenas números e não especificar moeda ou período, informe `4000`.
+
+**Resposta**
+
+USD 4,000 per month
