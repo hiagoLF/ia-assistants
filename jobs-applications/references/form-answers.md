@@ -12,6 +12,14 @@ Location (City)
 
 Vitória da Conquista, Bahia, Brazil
 
+## WhatsApp
+
+O número de telefone de Hiago também é o número de WhatsApp.
+
+**Resposta**
+
++5577988655327
+
 ## Origem da vaga no LinkedIn
 
 **Instrução**
