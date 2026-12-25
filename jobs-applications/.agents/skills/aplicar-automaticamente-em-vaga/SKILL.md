@@ -1,0 +1,28 @@
+---
+name: aplicar-automaticamente-em-vaga
+description: Coordenar a candidatura completa de Hiago a uma vaga específica quando ele pedir para se candidatar, da leitura do anúncio no Chrome externo à confirmação do envio. Encaminhar avaliações e pedidos de materiais avulsos às skills correspondentes.
+---
+
+# Aplicar automaticamente em vaga
+
+Siga o `AGENTS.md` e as referências locais. O agente principal coordena três etapas em sequência e delega cada uma ao subagente indicado. Se um modelo ou o Chrome externo estiver indisponível, obtenha autorização antes de usar uma alternativa.
+
+## 1. Extrair a vaga e o formulário
+
+- Use um subagente `gpt-6.1-terra` com `reasoning_effort: medium` no Chrome externo (`chrome`). Abra a vaga e colete a descrição e o formulário na mesma leitura sempre que estiverem disponíveis juntos.
+- Repasse ao principal o título, a empresa, a URL, o ID da aba e as condições relevantes, como local de trabalho e remuneração. Inclua a descrição integral ou um caminho temporário com o texto, os campos do formulário, as opções necessárias, os limites observados e os documentos obrigatórios e opcionais. Deixe a aba aberta para a etapa 3.
+- O principal aplica os critérios de [avaliação da vaga](../is-this-job-for-me/SKILL.md). Reutilize as respostas pertinentes já fornecidas ou salvas em [referências de formulário](../../../references/form-answers.md). Agrupe em uma rodada numerada as dúvidas restantes que podem mudar o envio. Aguarde as respostas antes de preencher os campos correspondentes.
+
+## 2. Preparar os materiais
+
+- Use um subagente `gpt-6.2-sol` com `reasoning_effort: medium` para preparar os PDFs e as respostas em inglês. Aplique a [adaptação do currículo](../fit-resume-for-job/SKILL.md) e a [renderização dos PDFs](../build-resume-cover-letter-from-template/SKILL.md), seguindo as regras de arquivos do projeto.
+- Reaproveite o [currículo-base do projeto](../../../references/resume-original.md). Quando houver um currículo validado para um foco semelhante, aproveite a seleção e a estrutura de realizações. Confira fatos, métricas e contatos no currículo-base e nas correções mais recentes do usuário. Adapte os trechos relevantes e valide o PDF final visualmente e por extração de texto, incluindo a cobertura técnica. Gere cover letter quando a vaga exigir ou o usuário pedir.
+- Repasse os caminhos absolutos dos PDFs finais, as respostas verificadas com os limites aplicáveis e eventuais lacunas. Em cada repasse, inclua apenas o que a próxima etapa precisa para avançar.
+
+## 3. Preencher, enviar e verificar
+
+- Use um novo subagente `gpt-6.1-terra` com `reasoning_effort: medium` no Chrome externo. Selecione pelo ID a mesma aba da etapa 1 e preencha o formulário com as respostas e os PDFs validados.
+- Confira campos e anexos em uma única revisão. Com autorização explícita para a candidatura à vaga específica, envie uma vez e procure a confirmação no próprio site. Se o resultado for ambíguo, verifique o estado antes de tentar novamente. Se houver uma etapa que dependa de ação do usuário, preserve o estado e indique o que falta.
+- Deixe a aba do Chrome aberta ao final, na confirmação ou no ponto onde o processo parou. Retorne ao principal o resultado observado, a URL da confirmação quando houver e quaisquer pendências. O principal entrega o resultado e os links dos materiais finais.
+
+Quando o usuário pedir relatório de consumo, leia o medidor de cinco horas antes da etapa 1 e após cada etapa. Informe a variação em pontos percentuais, os tokens por etapa quando houver registros e oportunidades concretas de economia. Identifique os tokens em cache e explique que o medidor é compartilhado pela conta.

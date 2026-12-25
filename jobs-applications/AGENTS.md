@@ -6,6 +6,7 @@ Este diretório organiza as candidaturas de Hiago Leão. Estas regras valem para
 
 - Ao analisar uma vaga ou decidir se vale candidatar-se, leia `.agents/skills/is-this-job-for-me/SKILL.md`. Preserve seus critérios e seu formato de veredito.
 - Uma avaliação não inicia a produção dos materiais. Quando o usuário pedir a preparação da candidatura, leia `.agents/skills/fit-resume-for-job/SKILL.md`.
+- Quando o usuário pedir para se candidatar a uma vaga específica, leia `.agents/skills/aplicar-automaticamente-em-vaga/SKILL.md` para coordenar os materiais, o formulário e o envio no Chrome externo.
 - Para renderizar resume ou cover letter, leia `.agents/skills/build-resume-cover-letter-from-template/SKILL.md` e use seus templates e helper. Gere resume por padrão; cover letter apenas quando solicitada ou exigida pela vaga.
 - Leia `.agents/skills/prepare-for-job-interview/SKILL.md` somente quando o usuário pedir explicitamente preparação para uma entrevista marcada. Não a invoque automaticamente ao avaliar uma vaga, gerar documentos ou receber notícia de agendamento.
 - Para acrescentar ou modificar experiências no perfil, leia `.agents/skills/update-resume-experience/SKILL.md`.
@@ -29,4 +30,4 @@ Este diretório organiza as candidaturas de Hiago Leão. Estas regras valem para
 - Intermediários e caches ficam em diretório temporário fora do projeto e são removidos após a validação. Assets permanentes ficam nas skills.
 - Todos os arquivos permanentes devem entrar no repositório, incluindo `generated/`, referências, fontes e templates. Não adicione exclusões em `.gitignore`.
 - O único registro de candidatura são os arquivos de resume, cover-letter e interview em `generated/`. Não crie arquivos separados de acompanhamento, status ou avaliação de vagas.
-- Não envie candidaturas nem contate empresas automaticamente.
+- Envie a candidatura somente quando o usuário pedir explicitamente o envio ou uma candidatura completa para a vaga específica. Contatar a empresa por outro canal exige autorização separada.
