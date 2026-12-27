@@ -77,6 +77,18 @@ Para cada vaga restante, peça ao subagente de análise que leia a skill local [
 - **Potencialmente compatível — confirmar condições** entra na lista com as pendências explícitas.
 - **Não compatível** fica fora da lista principal.
 
+## Verifique se a candidatura pode ser automatizada
+
+Para cada vaga da lista, abra no Chrome externo o formulário que será indicado no relatório. Inspecione os campos obrigatórios e as etapas que podem ser vistas sem preencher ou enviar dados. Verifique se o fluxo exige login, CAPTCHA, código de verificação, gravação ou upload de vídeo, ou outra ação do usuário. Confira também se há um CAPTCHA que pode aparecer apenas ao enviar. A busca não autoriza o envio de candidaturas nem o acionamento de desafios para testá-los.
+
+Classifique a candidatura via [aplicar-automaticamente-em-vaga](../aplicar-automaticamente-em-vaga/SKILL.md) com um dos seguintes estados:
+
+- **Sim** — o fluxo disponível para inspeção chega ao botão de envio sem bloqueios identificados. Use a expressão “nenhuma intervenção identificada” e deixe claro que o envio não foi testado.
+- **Não** — há uma etapa obrigatória que depende do usuário. Informe o que ele teria de fazer e em que etapa.
+- **A confirmar** — parte do fluxo não pôde ser inspecionada ou há uma validação que pode aparecer no envio, como CAPTCHA invisível. Informe o que falta verificar.
+
+Se houver um formulário alternativo legítimo para a mesma vaga, verifique-o separadamente e indique seu link e sua classificação quando diferirem do formulário principal. Use essa informação para orientar o envio. Vagas compatíveis continuam elegíveis mesmo quando exigem intervenção.
+
 ## Apresente os resultados
 
 Reúna as vagas em uma única lista, da maior para a menor prioridade. Registre os seguintes dados para cada vaga.
@@ -87,6 +99,7 @@ Reúna as vagas em uma única lista, da maior para a menor prioridade. Registre 
 - Data de publicação, quando disponível.
 - Link direto para o formulário de candidatura.
 - Link da descrição, quando estiver em uma página separada do formulário.
+- **Candidatura automática** — indique **Sim**, **Não** ou **A confirmar**, com o motivo observado e o link do formulário correspondente se for diferente do principal.
 - Avaliação em português no formato obrigatório de `is-this-job-for-me`, com o veredito e as pendências identificadas.
 - Breve comentário sobre tecnologias relevantes para a vaga que não estejam documentadas nas referências do usuário e que poderiam melhorar a aderência do perfil.
 
