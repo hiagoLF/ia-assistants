@@ -1,11 +1,17 @@
 ---
 name: reply-to-comments
-description: Registrar comentários de posts do LinkedIn em inglês e português, sugerir respostas em português no chat e salvar as respostas bilíngues após confirmação ou orientação do usuário. Use quando o usuário colar comentários recebidos e indicar o post ou continuar uma conversa já registrada.
+description: Coletar comentários de uma postagem do LinkedIn pelo link ou a partir de mensagens coladas, registrá-los em inglês e português, sugerir respostas em português e publicar respostas autorizadas. Use também para continuar uma conversa já registrada.
 ---
 
 # Responder comentários
 
 Mantenha a conversa com o usuário em português. Registre comentários e respostas em `posts/<topic-slug>/comments.md`, junto ao post correspondente. Publique respostas no LinkedIn somente quando o usuário autorizar explicitamente a publicação.
+
+## Coletar comentários pelo link do LinkedIn
+
+1. Ao receber um link para acessar a postagem, abra um subagente com `model: gpt-6.1-terra`, `reasoning_effort: medium` e `fork_turns: none`. Passe o link e instrua-o a abrir uma aba vazia no navegador externo Chrome e redimensionar a área da página (viewport) para **375 × 667 px** (largura × altura). Só depois do redimensionamento, o subagente deve navegar para o link na mesma aba.
+2. Peça ao subagente para expandir as conversas e coletar os comentários cuja última mensagem recebida ainda não tenha resposta de Hiago. Ele deve retornar o contexto da postagem, os autores e textos originais dos comentários e das respostas já presentes nessas conversas, na ordem em que aparecem, e o ID da aba no Chrome. Inclua identificadores de comentários quando estiverem disponíveis. O subagente deve deixar a aba aberta e reservar qualquer publicação ou reação para a etapa autorizada.
+3. O agente principal usa o material coletado para identificar o post local, registrar as mensagens e redigir as sugestões em português para o usuário. Guarde o ID da aba para retomar a postagem quando houver autorização para publicar.
 
 ## Identificar o post e registrar comentários
 
@@ -35,9 +41,12 @@ Mantenha a conversa com o usuário em português. Registre comentários e respos
 
 ## Publicar respostas autorizadas no LinkedIn
 
+Se a postagem foi acessada pelo link, após o usuário aprovar as respostas e autorizar a publicação, abra um **novo subagente** com `model: gpt-6.1-terra`, `reasoning_effort: medium` e `fork_turns: none`. Passe o ID da aba já aberta no Chrome, o link, os autores e textos dos comentários autorizados, as versões aprovadas em inglês e as escolhas de reação do usuário, quando houver. Oriente-o a retomar a mesma aba pelo ID e aplicar o mesmo redimensionamento de **375 × 667 px** antes de executar os passos abaixo. O subagente informa quais respostas e reações foram verificadas no LinkedIn. O agente principal mantém o registro bilíngue em `comments.md` e comunica o resultado ao usuário.
+
 1. Abra a caixa de resposta pelo botão **Responder** do comentário correspondente. Se o LinkedIn já tiver inserido a menção ao autor, preserve-a e insira o texto aprovado em inglês depois dela. Evite selecionar todo o conteúdo da caixa ao inserir o texto.
 2. Se a menção não vier preenchida, digite `@` seguido do nome do autor e selecione o perfil correspondente nas sugestões do LinkedIn.
 3. Confira se a menção aponta para o autor do comentário e se o texto em inglês está completo antes de publicar.
+4. Verifique se a resposta aparece na conversa. Passe o cursor sobre o botão **Curtir** do comentário para ver as reações disponíveis. Siga as escolhas do usuário ou selecione reações adequadas e diferentes entre os comentários quando possível. Confirme a reação aplicada.
 
 ## Formato do arquivo
 
