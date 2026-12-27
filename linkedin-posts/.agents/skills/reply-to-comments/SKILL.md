@@ -7,9 +7,15 @@ description: Coletar comentários de uma postagem do LinkedIn pelo link ou a par
 
 Mantenha a conversa com o usuário em português. Registre comentários e respostas em `posts/<topic-slug>/comments.md`, junto ao post correspondente. Publique respostas no LinkedIn somente quando o usuário autorizar explicitamente a publicação.
 
+## Acessar o LinkedIn no Chrome
+
+Em cada acesso pelo navegador, tanto para coletar comentários quanto para publicar respostas, use exclusivamente a aba que já está aberta na postagem correta no Chrome, com a emulação de **iPhone SE** ativa e viewport de **375 × 667 px** (largura × altura). Verifique a postagem, o perfil do dispositivo e as dimensões antes de interagir com os comentários.
+
+Se a aba ou a configuração exigida estiver ausente ou não puder ser verificada, interrompa a etapa no navegador. Peça ao usuário que abra a postagem nessa configuração e confirme quando estiver pronta. Aguarde a confirmação e verifique novamente antes de continuar. O agente deve manter a aba e a configuração existentes, sem abrir outra aba, navegar até a postagem ou ajustar a emulação.
+
 ## Coletar comentários pelo link do LinkedIn
 
-1. Ao receber um link para acessar a postagem, abra um subagente com `model: gpt-6.1-terra`, `reasoning_effort: medium` e `fork_turns: none`. Passe o link e instrua-o a abrir uma aba vazia no navegador externo Chrome e redimensionar a área da página (viewport) para **375 × 667 px** (largura × altura). Só depois do redimensionamento, o subagente deve navegar para o link na mesma aba.
+1. Ao receber um link para acessar a postagem, abra um subagente com `model: gpt-6.1-terra`, `reasoning_effort: medium` e `fork_turns: none`. Passe o link e o ID da aba, quando conhecido, e instrua-o a verificar a aba conforme a seção «Acessar o LinkedIn no Chrome» antes de coletar.
 2. Peça ao subagente para expandir as conversas e coletar os comentários cuja última mensagem recebida ainda não tenha resposta de Hiago. Ele deve retornar o contexto da postagem, os autores e textos originais dos comentários e das respostas já presentes nessas conversas, na ordem em que aparecem, e o ID da aba no Chrome. Inclua identificadores de comentários quando estiverem disponíveis. O subagente deve deixar a aba aberta e reservar qualquer publicação ou reação para a etapa autorizada.
 3. O agente principal usa o material coletado para identificar o post local, registrar as mensagens e redigir as sugestões em português para o usuário. Guarde o ID da aba para retomar a postagem quando houver autorização para publicar.
 
@@ -41,11 +47,11 @@ Mantenha a conversa com o usuário em português. Registre comentários e respos
 
 ## Publicar respostas autorizadas no LinkedIn
 
-Se a postagem foi acessada pelo link, após o usuário aprovar as respostas e autorizar a publicação, abra um **novo subagente** com `model: gpt-6.1-terra`, `reasoning_effort: medium` e `fork_turns: none`. Passe o ID da aba já aberta no Chrome, o link, os autores e textos dos comentários autorizados, as versões aprovadas em inglês e as escolhas de reação do usuário, quando houver. Oriente-o a retomar a mesma aba pelo ID e aplicar o mesmo redimensionamento de **375 × 667 px** antes de executar os passos abaixo. O subagente informa quais respostas e reações foram verificadas no LinkedIn. O agente principal mantém o registro bilíngue em `comments.md` e comunica o resultado ao usuário.
+Se a postagem foi acessada pelo link, após o usuário aprovar as respostas e autorizar a publicação, abra um **novo subagente** com `model: gpt-6.1-terra`, `reasoning_effort: medium` e `fork_turns: none`. Passe o ID da aba já aberta no Chrome, o link, os autores e textos dos comentários autorizados, as versões aprovadas em inglês e as escolhas de reação do usuário, quando houver. Oriente-o a verificar a aba já aberta conforme a seção «Acessar o LinkedIn no Chrome» antes de executar os passos abaixo. O subagente informa quais respostas e reações foram verificadas no LinkedIn. O agente principal mantém o registro bilíngue em `comments.md` e comunica o resultado ao usuário.
 
 1. Abra a caixa de resposta pelo botão **Responder** do comentário correspondente. Se o LinkedIn já tiver inserido a menção ao autor, preserve-a e insira o texto aprovado em inglês depois dela. Evite selecionar todo o conteúdo da caixa ao inserir o texto.
-2. Se a menção não vier preenchida, digite `@` seguido do nome do autor e selecione o perfil correspondente nas sugestões do LinkedIn.
-3. Confira se a menção aponta para o autor do comentário e se o texto em inglês está completo antes de publicar.
+2. Se a menção não vier preenchida, digite `@` seguido do nome do autor e selecione o perfil correspondente nas sugestões do LinkedIn. Se não conseguir encontrar ou confirmar o perfil correto, limpe o texto da busca e publique a resposta aprovada sem menção.
+3. Antes de publicar, confira se o texto em inglês está completo e, quando houver menção, se ela aponta para o autor do comentário.
 4. Verifique se a resposta aparece na conversa. Passe o cursor sobre o botão **Curtir** do comentário para ver as reações disponíveis. Siga as escolhas do usuário ou selecione reações adequadas e diferentes entre os comentários quando possível. Confirme a reação aplicada.
 
 ## Formato do arquivo
